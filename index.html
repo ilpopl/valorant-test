@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spike Protocol</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-container">
+  <canvas id="game-canvas" width="960" height="600"></canvas>
+
+  <div id="hud">
+    <div id="hud-left">
+      <div id="hp-bar-wrap"><div id="hp-bar"></div></div>
+      <div id="hp-text">100 HP</div>
+      <div id="ammo-text">Classic — 12 / 36</div>
+      <div id="ability-text">Smoke: 0 &nbsp; Flash: 0</div>
+    </div>
+    <div id="hud-center">
+      <div id="score-text">0 — 0</div>
+      <div id="phase-text">ROUND 1</div>
+      <div id="timer-text">--</div>
+    </div>
+    <div id="hud-right">
+      <div id="credits-text">800 CR</div>
+    </div>
+  </div>
+
+  <div id="killfeed"></div>
+
+  <div id="start-screen" class="overlay">
+    <h1>SPIKE PROTOCOL</h1>
+    <p class="subtitle">A tactical shooter inspired by round-based FPS classics</p>
+    <div class="instructions">
+      <p><strong>Goal:</strong> You are the lone Attacker. Plant the Spike at the marked site and defend it until it detonates, or eliminate every Defender.</p>
+      <p><strong>Controls</strong></p>
+      <ul>
+        <li>WASD — move</li>
+        <li>Mouse — aim, Left Click — fire</li>
+        <li>R — reload</li>
+        <li>Hold E in the site zone — plant the Spike</li>
+        <li>Q — throw Smoke &nbsp; F — throw Flash</li>
+      </ul>
+      <p>Between rounds, spend credits earned from kills, plants, and round wins in the Buy Menu.</p>
+    </div>
+    <button id="start-btn">Start Match</button>
+  </div>
+
+  <div id="buy-menu" class="overlay hidden">
+    <h2>BUY PHASE</h2>
+    <div id="buy-timer">12</div>
+    <div id="buy-credits">800 CR</div>
+    <div class="buy-columns">
+      <div class="buy-column">
+        <h3>Weapons</h3>
+        <div id="weapon-list"></div>
+      </div>
+      <div class="buy-column">
+        <h3>Abilities</h3>
+        <div id="ability-list"></div>
+      </div>
+    </div>
+    <button id="ready-btn">Ready</button>
+  </div>
+
+  <div id="round-banner" class="overlay hidden">
+    <h2 id="round-banner-text"></h2>
+  </div>
+
+  <div id="match-over" class="overlay hidden">
+    <h1 id="match-over-text"></h1>
+    <p id="match-over-score"></p>
+    <button id="restart-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0c0f12;
+  color: #e8ecef;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  overflow: hidden;
+  height: 100%;
+}
+
+#game-container {
+  position: relative;
+  width: 960px;
+  height: 600px;
+  margin: 30px auto;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+#game-canvas {
+  display: block;
+  background: #1b1f24;
+  cursor: crosshair;
+}
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  pointer-events: none;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+  font-size: 14px;
+}
+
+#hud-left, #hud-right { min-width: 160px; }
+#hud-right { text-align: right; }
+#hud-center { text-align: center; }
+
+#hp-bar-wrap {
+  width: 160px;
+  height: 12px;
+  background: #3a1414;
+  border: 1px solid #000;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#hp-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ff4655, #ff8a65);
+  transition: width 0.15s ease-out;
+}
+
+#hp-text, #ammo-text, #ability-text { margin-top: 4px; font-weight: 600; }
+
+#score-text {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ff4655;
+}
+
+#phase-text {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #9fb4c7;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+#timer-text {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+#credits-text { font-size: 18px; font-weight: 700; color: #f0c040; }
+
+#killfeed {
+  position: absolute;
+  top: 90px;
+  right: 16px;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+  font-size: 13px;
+  text-align: right;
+}
+
+#killfeed div {
+  background: rgba(0,0,0,0.45);
+  padding: 4px 8px;
+  border-radius: 3px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 12, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.overlay.hidden { display: none; }
+
+.overlay h1 {
+  font-size: 44px;
+  letter-spacing: 6px;
+  color: #ff4655;
+  margin: 0 0 8px 0;
+}
+
+.overlay h2 { letter-spacing: 3px; color: #ff4655; }
+
+.subtitle { color: #9fb4c7; margin-top: 0; }
+
+.instructions {
+  max-width: 520px;
+  text-align: left;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 14px 20px;
+  margin: 14px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.instructions ul { margin: 6px 0; padding-left: 20px; }
+
+button {
+  background: #ff4655;
+  color: #fff;
+  border: none;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.15s;
+}
+
+button:hover { background: #ff5f6d; }
+button:disabled { background: #4a4a4a; cursor: not-allowed; }
+
+#buy-timer {
+  font-size: 32px;
+  font-weight: 700;
+  color: #f0c040;
+}
+
+#buy-credits {
+  font-size: 18px;
+  color: #f0c040;
+  margin-bottom: 10px;
+}
+
+.buy-columns {
+  display: flex;
+  gap: 40px;
+}
+
+.buy-column h3 {
+  letter-spacing: 2px;
+  color: #9fb4c7;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding-bottom: 4px;
+}
+
+.buy-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 260px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.buy-item.equipped { border-color: #ff4655; background: rgba(255,70,85,0.12); }
+
+.buy-item-name { font-weight: 600; }
+.buy-item-cost { font-size: 12px; color: #f0c040; }
+
+.buy-item button {
+  padding: 6px 14px;
+  font-size: 13px;
+  margin-top: 0;
+}
+
+#round-banner h2 { font-size: 32px; }
